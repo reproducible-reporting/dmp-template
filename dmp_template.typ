@@ -30,8 +30,8 @@ which is based on the Generic DMP+ template from
 The first version of this template was created on 20 May 2024.
 
 This document is version #version.
-The source material of the latest version of this document can be found at:
-"https://github.com/reproducible-reporting/dmp-template/".
+The source material of the latest version of this document can be found at
+https://github.com/reproducible-reporting/dmp-template/.
 
 == 2. Project information
 
