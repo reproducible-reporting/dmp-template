@@ -12,7 +12,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-(no changes yet)
+The template and the DMPs that use it are now maintained together in this repository.
+See [`README.md`](README.md) for instructions.
+
+### Added
+
+- The DMPs of the eMLP-MD and Lubricants-MD projects,
+  which were previously maintained in separate repositories.
+  Each DMP is a single YAML file in `projects/`.
+- `projects/template.yaml`, with placeholders for all fields.
+  Copy this file to create a new DMP.
+- `plan.py`, a single StepUp workflow that builds the PDFs of all DMPs in `output/`.
+  It does not need a network connection.
+- `setup.sh`, which installs a pinned software environment in `.venv`, including Typst.
+  It supports Linux on `x86_64` and macOS on Apple Silicon.
+  The `uv.lock` file is now tracked with Git.
+
+### Changed
+
+- The template and the DMPs in this repository share one version and date,
+  which are taken from the last commit.
+  The preamble of the PDFs no longer mentions separate versions and dates
+  for the template and the DMP.
+- The source link in the preamble points to this repository, for all DMPs.
+- The rules for version numbers cover the template and all DMPs together.
+- Switch to StepUp 4.3, and replace StepUp RepRep with StepUp Report.
+
+### Removed
+
+- Support for Cookiecutter. Version 3.0.2 is the last release that supports it.
+  Existing DMPs created with v3 or earlier keep working,
+  because they download a tagged version of the template.
+- The fields `github_owner` and `github_repository`, and the file `dmp/template.yaml`.
+- `test.sh`, which tested the Cookiecutter template.
 
 ## [3.0.2] - 2026-11-25
 
@@ -75,14 +107,14 @@ The template (`dmp_template.typ`) and the fields in `fields.yaml` are unchanged 
 
 ### Added
 
-- `AUTHORS.md` file copyright purposes
+- `AUTHORS.md` file for copyright purposes
 
 ### Changed
 
 - Update to StepUp 3.
 - Refer to BtrUp for backups.
 - Use REUSE.software for licensing information.
-- Replace "mounting" of remote datasets by "synchronization", as this is more efficient and robust.
+- Replace "mounting" of remote datasets with "synchronization", as this is more efficient and robust.
 - Include workflows in the dataset category.
 - Minor refinements to the template.
 

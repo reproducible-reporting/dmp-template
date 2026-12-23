@@ -9,167 +9,131 @@ SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
 This work is licensed under a [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](http://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-This repository aims to provide a data management plan for research projects
+This repository contains a data management plan (DMP) template and the DMPs using this template.
+The template is for research projects
 where all source data (scripts, reports, etc.) are version-controlled with Git.
-The document emphasizes the use of StepUp for publication repositories,
-but this is not a strict requirement.
+The template emphasizes the use of [StepUp](https://reproducible-reporting.github.io/stepup-core/)
+for publication repositories, but this is not a strict requirement.
 You can also use StepUp for non-publication repositories,
 e.g. to process datasets or to build computational workflows.
+
+## Data management plans in this repository
+
+Each DMP is a single YAML file in the [`projects/`](projects/) directory.
+The text shared by all DMPs is in the template [`dmp_template.typ`](dmp_template.typ).
+
+1. [`emlp-md.yaml`](projects/emlp-md.yaml): "Groundbreaking models for spectroscopy and charge transport in molecular dynamics simulations"
+1. [`lubricants-md.yaml`](projects/lubricants-md.yaml): "Bridging Time and Length Scales: From Atomistic Simulations to Constitutive Models"
+
+These are living documents: the latest Git commit has the most recent information.
+All PDFs show the version and date of the last commit in this repository.
 
 ## Version history
 
 The history of changes to this repository is listed in [CHANGELOG.md](CHANGELOG.md).
+The template and all DMPs share one version number.
 Version numbers are of the form `{MAJOR}.{MINOR}.{PATCH}`,
 where `.{PATCH}` is omitted when it is zero:
 
-- An increase in the major version number implies a change
-  in the fields available in [`fields.yaml`](%7B%7Bcookiecutter.slug%7D%7D/dmp/fields.yaml)
-  or a complete change of how the template works.
-- The minor version number is increased after significant changes
-  to the template (without changing the available fields or their meaning).
-- The patch version number is increased after changes
-  that do not affect the template or the fields,
-  e.g. updates to the software environment of new DMPs.
-  Versions with the same major and minor version number use the same template and fields,
-  so existing DMPs do not need to be updated after a patch release.
+- The major version number is increased when the available fields change
+  (see [`projects/template.yaml`](projects/template.yaml)),
+  or when the template works differently.
+- The minor version number is increased when the content of the template or of any DMP changes.
+- The patch version number is increased after changes that do not affect the content of the PDFs,
+  e.g. updates to the software environment.
 
 Versions are tagged commits in the Git history.
 Author contributions can also be found in the Git history.
 
-## Creating a DMP for a new project
+## Setting up the software environment
 
-You must have
-[Git](https://git-scm.com/),
-[Typst](https://github.com/typst/typst) 0.15.1,
-[direnv](https://direnv.net/),
-[curl](https://curl.se/)
-and [Cookiecutter](https://www.cookiecutter.io/)
-installed on your computer.
-It is assumed that you are familiar with these tools and know how to use them.
+You only need [Git](https://git-scm.com/), [curl](https://curl.se/)
+and one of the following systems:
 
-1. Instantiate a new DMP from the template:
+- Linux on `x86_64`,
+- macOS on Apple Silicon (`arm64`).
+
+Clone the repository and run the setup script in its root:
+
+```bash
+git clone https://github.com/reproducible-reporting/dmp-template.git
+cd dmp-template
+./setup.sh
+```
+
+This script downloads a fixed version of [uv](https://docs.astral.sh/uv/)
+and uses it to create a virtual environment in the `.venv` directory,
+with a fixed version of Python and exactly the package versions listed in `uv.lock`.
+It also installs the [Typst](https://typst.app/) compiler in `.venv/bin`.
+Everything is installed in the `.venv` directory, including the uv cache,
+so you can remove it and run `setup.sh` again to start from scratch.
+
+The script creates two ways to activate the environment:
+
+- Run `./shell.sh` to start a subshell with the environment activated.
+  Exit the subshell to return to your original environment.
+- If you use [direnv](https://direnv.net/), run `direnv allow` once.
+  The generated `.envrc` file then activates the environment
+  when you `cd` into the repository.
+
+Running only `source .venv/bin/activate` is not sufficient,
+because the environment also sets a few variables, e.g. to make Typst use only its built-in fonts.
+
+If you want to commit changes, activate the environment and enable pre-commit:
+
+```bash
+pre-commit install
+```
+
+### Upgrading the environment
+
+- To upgrade the Python packages, run `uv lock --upgrade` in the activated environment.
+- To upgrade Python, uv or Typst, change the versions at the top of `setup.sh`.
+  Also update the checksums of uv and Typst for all platforms.
+  The comments in `setup.sh` list the settings in other files that must be kept consistent.
+
+Then run `./setup.sh` again to install the new versions.
+
+## Building the PDFs
+
+Run the following command in the root of the repository, with the environment activated:
+
+```bash
+sb
+```
+
+This runs the [StepUp](https://reproducible-reporting.github.io/stepup-core/) workflow
+in [`plan.py`](plan.py),
+which creates a file `output/dmp-<name>.pdf` for each `projects/<name>.yaml`.
+The file `output/dmp-template.pdf` shows what an empty DMP looks like.
+
+If there have been commits since the last release,
+the version in the PDFs includes the number of commits since that release and a commit hash.
+The suffix `-dirty` means that the PDFs were built with uncommitted changes.
+
+## Adding a new DMP
+
+1. Copy the template, using a short name for your project
+   with only lowercase letters, numbers and hyphens:
 
    ```bash
-   cookiecutter https://github.com/reproducible-reporting/dmp-template
+   cp projects/template.yaml projects/<name>.yaml
    ```
 
-   Follow the instructions on the screen, which will ask you to fill in some fields:
+1. Fill in all fields in the new file.
+   Also replace the year, name and email address in the SPDX header at the top.
 
-   - `slug`:
-     This is a short name for the directory containing the sources and compiled outputs.
-     Use only lower case letters, numbers and hyphens, no spaces.
-     It is recommended to start the slug with `dmp-`.
-   - `short_name`:
-     A short name for the project, not too many characters, no spaces.
-   - `long_name`:
-     The official name of the project, e.g. from the grant application.
-   - `full_name`:
-     Your full name, used for copyright and authorship information.
-   - `work_email`:
-     Your work email address, used for copyright and authorship information.
-   - `year`:
-     The year of your first DMP version, used for copyright information.
+1. Add the DMP to the [list in this file](#data-management-plans-in-this-repository).
 
-1. Initialize a Git repository:
+1. Commit your changes and build the PDF:
 
    ```bash
-   cd dmp-project-short  # Use the slug you entered in the previous step.
-   git init
-   git add .
-   git commit -a -m "Initial commit"
-   ```
-
-1. Create a software environment
-
-   ```bash
-   ./setup-venv-uv.sh
-   direnv allow
-   ```
-
-   The script installs [uv](https://docs.astral.sh/uv/),
-   the latest Python release and the dependencies listed in `pyproject.toml`
-   in the `.venv` directory.
-   No other software on your computer is modified.
-   The `uv.lock` file is not tracked with Git.
-
-1. Enable pre-commit:
-
-   ```bash
-   pre-commit install
-   ```
-
-1. Compile the `dmp.pdf` file:
-
-   ```bash
-   cd dmp
+   git add projects/<name>.yaml README.md
+   git commit -m "Add the DMP of <name>"
    sb
    ```
 
-## Updating an existing DMP
-
-Cookiecutter cannot update an existing project by itself,
-but you can render a new release of the template over your DMP
-and use Git to keep your own content.
-The changes in each release are listed in [CHANGELOG.md](CHANGELOG.md).
-Existing DMPs do not need to be updated after a patch release.
-
-1. Commit all your changes, so `git status` shows a clean working tree.
-
-1. Look up the answers you gave when the DMP was created:
-
-   - `slug`: the name of the directory containing your DMP.
-   - `short_name` and `long_name`: the title and the quote in your `README.md`.
-   - `full_name`, `work_email` and `year`:
-     the second `SPDX-FileCopyrightText` line in `dmp/fields.yaml`.
-
-1. In the parent directory of your DMP,
-   render the new release of the template over your DMP:
-
-   ```bash
-   cookiecutter https://github.com/reproducible-reporting/dmp-template \
-     --checkout v3.0.2 --no-input --overwrite-if-exists \
-     slug="dmp-project-short" \
-     short_name="Prj-Shrt" \
-     long_name="The full name of the project" \
-     full_name="Your full name" \
-     work_email="first.last@institution.edu" \
-     year="2026"
-   ```
-
-   Replace `v3.0.2` by the release you want and the other values by your answers.
-
-1. Review the changes with `git diff` and restore your own content.
-   Cookiecutter overwrites `dmp/fields.yaml` with a copy containing `TODO` placeholders.
-
-   ```bash
-   cd dmp-project-short
-   git restore dmp/fields.yaml
-   ```
-
-   If the new release adds fields, run `git restore -p dmp/fields.yaml` instead:
-   discard the hunks that replace your answers with `TODO` placeholders
-   and keep the hunks that add new fields.
-   Do the same for other files you have modified, e.g. `README.md`.
-
-1. Remove files that are no longer part of the template.
-   Cookiecutter never deletes files, so check the changelog for removed files.
-   For example, when updating from v3.0 or earlier to v3.0.1 or later:
-
-   ```bash
-   git rm requirements.txt setup-venv-pip.sh
-   rm -rf venv
-   ```
-
-1. Recreate the software environment, rebuild the DMP and commit the update:
-
-   ```bash
-   ./setup-venv-uv.sh
-   direnv allow
-   pre-commit install
-   (cd dmp; sb)
-   git add -A
-   git commit -m "Update to dmp-template v3.0.2"
-   ```
+   The result is `output/dmp-<name>.pdf`.
 
 ## Contributions are welcome
 
