@@ -16,15 +16,13 @@ on:
   pull_request:
 
 jobs:
-  build:
+  # Keep the platforms of the build jobs consistent with required-environments in pyproject.toml.
+  # These are separate jobs instead of a matrix, because a release can only wait for a whole matrix.
+  build-linux:
     permissions:
       contents: read
-    strategy:
-      matrix:
-        # Keep the platforms consistent with required-environments in pyproject.toml.
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
-    steps:
+    runs-on: ubuntu-latest
+    steps: &build-steps
       - uses: actions/checkout@v7
         timeout-minutes: 3
         with:
@@ -44,16 +42,23 @@ jobs:
         uses: actions/upload-artifact@v7
         timeout-minutes: 3
         with:
-          name: dmp-${{ matrix.os }}
+          name: dmp-${{ runner.os }}
           # dmp-template.pdf only shows what an empty DMP looks like, so it is left out.
           path: |
             output/*.pdf
             !output/dmp-template.pdf
           if-no-files-found: error
 
+  build-macos:
+    permissions:
+      contents: read
+    runs-on: macos-latest
+    steps: *build-steps
+
   release:
     name: Create the GitHub release
-    needs: build
+    # Do not wait for build-macos, because macOS runners are often unavailable.
+    needs: build-linux
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -63,7 +68,7 @@ jobs:
       - name: Download the PDFs
         uses: actions/download-artifact@v8
         with:
-          name: dmp-ubuntu-latest
+          name: dmp-Linux
           path: output
       - name: Create the release
         env:
