@@ -82,10 +82,11 @@ The script creates two ways to activate the environment:
 Running only `source .venv/bin/activate` is not sufficient,
 because the environment also sets a few variables, e.g. to make Typst use only its built-in fonts.
 
-If you want to commit changes, activate the environment and enable pre-commit:
+If you want to commit changes, activate the environment and
+install the pre-commit hooks with [prek](https://prek.j178.dev/):
 
 ```bash
-pre-commit install
+prek install
 ```
 
 ### Upgrading the environment

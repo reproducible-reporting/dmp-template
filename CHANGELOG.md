@@ -30,6 +30,8 @@ See [`README.md`](README.md) for instructions.
 - A GitHub Actions workflow that builds all PDFs on Linux and macOS,
   for every pull request, every push to `main` and every release tag.
   The PDFs can be downloaded from the "Actions" tab on GitHub.
+- A GitHub Actions workflow that runs all pre-commit hooks,
+  for every pull request and every push to `main`.
 
 ### Changed
 
@@ -40,6 +42,8 @@ See [`README.md`](README.md) for instructions.
 - The source link in the preamble points to this repository, for all DMPs.
 - The rules for version numbers cover the template and all DMPs together.
 - Switch to StepUp 4.3, and replace StepUp RepRep with StepUp Report.
+- Switch from pre-commit to [prek](https://prek.j178.dev/) for running the pre-commit hooks.
+  The hooks are still configured in `.pre-commit-config.yaml`.
 
 ### Removed
 
