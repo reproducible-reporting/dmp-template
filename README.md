@@ -45,7 +45,11 @@ where `.{PATCH}` is omitted when it is zero:
 - The patch version number is increased after changes that do not affect the content of the PDFs,
   e.g. updates to the software environment.
 
-Versions are tagged commits in the Git history.
+Versions are tagged commits in the Git history, e.g. `v3.0.2`.
+Release candidates have a suffix `rc` followed by a number, e.g. `v4.0rc1`.
+When a version tag is pushed, GitHub creates a
+[release](https://github.com/reproducible-reporting/dmp-template/releases) with the PDFs of the DMPs.
+Release candidates become pre-releases.
 Author contributions can also be found in the Git history.
 
 ## Setting up the software environment
@@ -116,7 +120,10 @@ the version in the PDFs includes the number of commits since that release and a 
 The suffix `-dirty` means that the PDFs were built with uncommitted changes.
 
 GitHub also builds the PDFs for every pull request, every push to `main` and every release.
-You can download them without installing any software:
+You can download them, except `dmp-template.pdf`, without installing any software.
+The PDFs of a release are attached to it on the
+[Releases page](https://github.com/reproducible-reporting/dmp-template/releases).
+For other builds,
 open a build in the [Actions tab](https://github.com/reproducible-reporting/dmp-template/actions)
 and look for "Artifacts" at the bottom of the page.
 This requires a GitHub login, and GitHub removes these files after 90 days by default.

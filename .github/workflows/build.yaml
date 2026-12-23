@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
 # Build the PDFs of all DMPs and make them available for download.
+# For version tags, also create a GitHub release with the PDFs.
 
 name: build
 on:
@@ -44,5 +45,39 @@ jobs:
         timeout-minutes: 3
         with:
           name: dmp-${{ matrix.os }}
-          path: output/*.pdf
+          # dmp-template.pdf only shows what an empty DMP looks like, so it is left out.
+          path: |
+            output/*.pdf
+            !output/dmp-template.pdf
           if-no-files-found: error
+
+  release:
+    name: Create the GitHub release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Download the PDFs
+        uses: actions/download-artifact@v8
+        with:
+          name: dmp-ubuntu-latest
+          path: output
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          args=()
+          # Release candidates, e.g. v4.0rc1, become pre-releases.
+          if [[ "${TAG}" =~ rc[0-9]+$ ]]; then
+            args+=(--prerelease)
+          fi
+          gh release create "${TAG}" output/*.pdf \
+            --verify-tag \
+            --title "${TAG}" \
+            --notes "See [CHANGELOG.md](${GITHUB_SERVER_URL}/${GH_REPO}/blob/${TAG}/CHANGELOG.md)." \
+            "${args[@]}"

@@ -30,6 +30,8 @@ See [`README.md`](README.md) for instructions.
 - A GitHub Actions workflow that builds all PDFs on Linux and macOS,
   for every pull request, every push to `main` and every release tag.
   The PDFs can be downloaded from the "Actions" tab on GitHub.
+  For release tags, it also creates a GitHub release with the PDFs of the DMPs.
+  Release candidates, e.g. `v4.0rc1`, become pre-releases.
 - A GitHub Actions workflow that runs all pre-commit hooks,
   for every pull request and every push to `main`.
 
