@@ -17,7 +17,7 @@ See [`README.md`](README.md) for instructions.
 
 ### Added
 
-- The DMPs of the eMLP-MD and Lubricants-MD projects,
+- The DMPs of the eMLP-MD and Lubricants-RB projects,
   which were previously maintained in separate repositories.
   Each DMP is a single YAML file in `projects/`.
 - `projects/template.yaml`, with placeholders for all fields.

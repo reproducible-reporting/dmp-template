@@ -25,7 +25,7 @@ The text shared by all DMPs is in the template [`dmp_template.typ`](dmp_template
 
 1. [`emlp-md.yaml`](projects/emlp-md.yaml):
    "Groundbreaking models for spectroscopy and charge transport in molecular dynamics simulations"
-1. [`lubricants-md.yaml`](projects/lubricants-md.yaml):
+1. [`lubricants-rb.yaml`](projects/lubricants-rb.yaml):
    "Bridging Time and Length Scales: From Atomistic Simulations to Constitutive Models"
 
 These are living documents: the latest Git commit has the most recent information.
