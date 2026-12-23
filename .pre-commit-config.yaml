@@ -1,1 +1,48 @@
-{{cookiecutter.slug}}/.pre-commit-config.yaml
+# SPDX-FileCopyrightText: 2024 RepRep's DMP Template Authors <https://github.com/reproducible-reporting/dmp-template/blob/main/AUTHORS.md>
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+repos:
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: "v6.0.0"
+  hooks:
+    - id: check-added-large-files
+    - id: check-ast
+    - id: check-case-conflict
+    - id: check-executables-have-shebangs
+    - id: check-merge-conflict
+    - id: check-symlinks
+    - id: check-vcs-permalinks
+    - id: debug-statements
+    - id: destroyed-symlinks
+    - id: detect-private-key
+    - id: end-of-file-fixer
+    - id: fix-byte-order-marker
+    - id: mixed-line-ending
+    - id: trailing-whitespace
+- repo: https://github.com/Lucas-C/pre-commit-hooks
+  rev: v1.5.6
+  hooks:
+    - id: remove-crlf
+- repo: https://github.com/astral-sh/ruff-pre-commit
+  rev: v0.17.6
+  hooks:
+    - id: ruff-format
+    - id: ruff-check
+      args: ["--fix", "--show-fixes"]
+- repo: https://github.com/hukkin/mdformat
+  rev: 1.0.0
+  hooks:
+  - id: mdformat
+    additional_dependencies:
+      - mdformat-gfm
+      - mdformat-ruff
+      - mdformat-config
+- repo: https://github.com/fsfe/reuse-tool
+  rev: v6.3.0
+  hooks:
+  - id: reuse
+- repo: https://github.com/astral-sh/uv-pre-commit
+  # Keep the rev consistent with UV_VERSION in setup.sh.
+  rev: 0.14.0
+  hooks:
+    - id: uv-lock

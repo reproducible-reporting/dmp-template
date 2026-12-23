@@ -6,6 +6,9 @@
 __pycache__
 tmp
 .envrc
+shell.sh
 .venv
+.stepup
+output
 .DS_Store
 .ruff_cache
