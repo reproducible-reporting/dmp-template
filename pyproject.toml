@@ -52,3 +52,6 @@ ignore = [
     "TRY300",  # https://docs.astral.sh/ruff/rules/try-consider-else/
     "TRY301",  # https://docs.astral.sh/ruff/rules/raise-within-try/
 ]
+
+[tool.rumdl]
+line-length = 100

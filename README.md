@@ -7,7 +7,8 @@ SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
 [![Creative Commons License](https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png)](http://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-This work is licensed under a [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](http://creativecommons.org/licenses/by-nc-sa/4.0/).
+This work is licensed under a
+[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](http://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 This repository contains a data management plan (DMP) template and the DMPs using this template.
 The template is for research projects
@@ -22,8 +23,10 @@ e.g. to process datasets or to build computational workflows.
 Each DMP is a single YAML file in the [`projects/`](projects/) directory.
 The text shared by all DMPs is in the template [`dmp_template.typ`](dmp_template.typ).
 
-1. [`emlp-md.yaml`](projects/emlp-md.yaml): "Groundbreaking models for spectroscopy and charge transport in molecular dynamics simulations"
-1. [`lubricants-md.yaml`](projects/lubricants-md.yaml): "Bridging Time and Length Scales: From Atomistic Simulations to Constitutive Models"
+1. [`emlp-md.yaml`](projects/emlp-md.yaml):
+   "Groundbreaking models for spectroscopy and charge transport in molecular dynamics simulations"
+1. [`lubricants-md.yaml`](projects/lubricants-md.yaml):
+   "Bridging Time and Length Scales: From Atomistic Simulations to Constitutive Models"
 
 These are living documents: the latest Git commit has the most recent information.
 All PDFs show the version and date of the last commit in this repository.
