@@ -42,6 +42,10 @@ repos:
   rev: v6.3.0
   hooks:
   - id: reuse
+- repo: https://github.com/python-jsonschema/check-jsonschema
+  rev: 0.40.0
+  hooks:
+    - id: check-github-workflows
 - repo: https://github.com/astral-sh/uv-pre-commit
   # Keep the rev consistent with UV_VERSION in setup.sh.
   rev: 0.14.0

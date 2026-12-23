@@ -111,6 +111,12 @@ If there have been commits since the last release,
 the version in the PDFs includes the number of commits since that release and a commit hash.
 The suffix `-dirty` means that the PDFs were built with uncommitted changes.
 
+GitHub also builds the PDFs for every pull request, every push to `main` and every release.
+You can download them without installing any software:
+open a build in the [Actions tab](https://github.com/reproducible-reporting/dmp-template/actions)
+and look for "Artifacts" at the bottom of the page.
+This requires a GitHub login, and GitHub removes these files after 90 days by default.
+
 ## Adding a new DMP
 
 1. Copy the template, using a short name for your project

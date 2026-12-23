@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2024 RepRep's DMP Template Authors <https://github.com/reproducible-reporting/dmp-template/blob/main/AUTHORS.md>
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+# Build the PDFs of all DMPs and make them available for download.
+
+name: build
+on:
+  push:
+    branches:
+      - main
+    # Releases need their own build, because the build of the main branch
+    # can start before the tag exists, and then shows the wrong version in the PDFs.
+    tags:
+      - "v*"
+  pull_request:
+
+jobs:
+  build:
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        # Keep the platforms consistent with required-environments in pyproject.toml.
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        timeout-minutes: 3
+        with:
+          persist-credentials: false
+          # The version in the PDFs is derived from the tags and the history.
+          # Without them, the PDFs show a commit hash instead, without an error.
+          fetch-depth: 0
+      - name: Set up the software environment
+        timeout-minutes: 10
+        run: ./setup.sh
+      - name: Build the PDFs
+        timeout-minutes: 5
+        run: |
+          source .envrc
+          stepup build
+      - name: Upload the PDFs
+        uses: actions/upload-artifact@v7
+        timeout-minutes: 3
+        with:
+          name: dmp-${{ matrix.os }}
+          path: output/*.pdf
+          if-no-files-found: error

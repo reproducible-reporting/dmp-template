@@ -27,6 +27,9 @@ See [`README.md`](README.md) for instructions.
 - `setup.sh`, which installs a pinned software environment in `.venv`, including Typst.
   It supports Linux on `x86_64` and macOS on Apple Silicon.
   The `uv.lock` file is now tracked with Git.
+- A GitHub Actions workflow that builds all PDFs on Linux and macOS,
+  for every pull request, every push to `main` and every release tag.
+  The PDFs can be downloaded from the "Actions" tab on GitHub.
 
 ### Changed
 
