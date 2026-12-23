@@ -11,3 +11,5 @@ SPDX-License-Identifier: CC-BY-NC-SA-4.0
   ORCID: [0000-0001-6633-9283](https://orcid.org/0000-0001-6633-9283)
 - [Robbe Bohy](https://github.com/RobbeBohy),
   ORCID: [0009-0005-0024-0607](https://orcid.org/0009-0005-0024-0607)
+- Kendrick Di Piro,
+  ORCID: [0009-0008-5092-6289](https://orcid.org/0009-0008-5092-6289)

@@ -131,14 +131,16 @@ This requires a GitHub login, and GitHub removes these files after 90 days by de
    ```
 
 1. Fill in all fields in the new file.
-   Also replace the year, name and email address in the SPDX header at the top.
+   Leave the SPDX header at the top unchanged.
+
+1. Add the authors of the DMP to [`AUTHORS.md`](AUTHORS.md), if they are not listed yet.
 
 1. Add the DMP to the [list in this file](#data-management-plans-in-this-repository).
 
 1. Commit your changes and build the PDF:
 
    ```bash
-   git add projects/<name>.yaml README.md
+   git add projects/<name>.yaml AUTHORS.md README.md
    git commit -m "Add the DMP of <name>"
    sb
    ```

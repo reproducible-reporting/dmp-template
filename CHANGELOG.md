@@ -44,6 +44,8 @@ See [`README.md`](README.md) for instructions.
 - Switch to StepUp 4.3, and replace StepUp RepRep with StepUp Report.
 - Switch from pre-commit to [prek](https://prek.j178.dev/) for running the pre-commit hooks.
   The hooks are still configured in `.pre-commit-config.yaml`.
+- All authors, including those of the DMPs, are listed in `AUTHORS.md`.
+  The copyright lines in individual files refer to this list and no longer name individual authors.
 
 ### Removed
 
