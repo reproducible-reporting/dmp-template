@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+(no changes yet)
+
+## [4.0rc1] - 2026-12-23
+
 The template and the DMPs that use it are now maintained together in this repository.
 See [`README.md`](README.md) for instructions.
 
@@ -167,4 +171,5 @@ The template (`dmp_template.typ`) and the fields in `fields.yaml` are unchanged 
 [3.0]: https://github.com/reproducible-reporting/dmp-template/releases/tag/v3.0
 [3.0.1]: https://github.com/reproducible-reporting/dmp-template/releases/tag/v3.0.1
 [3.0.2]: https://github.com/reproducible-reporting/dmp-template/releases/tag/v3.0.2
+[4.0rc1]: https://github.com/reproducible-reporting/dmp-template/releases/tag/v4.0rc1
 [unreleased]: https://github.com/reproducible-reporting/dmp-template
