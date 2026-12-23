@@ -12,3 +12,4 @@ shell.sh
 output
 .DS_Store
 .ruff_cache
+.rumdl_cache
