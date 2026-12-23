@@ -1,18 +1,12 @@
 # SPDX-FileCopyrightText: 2024 RepRep's DMP Template Authors <https://github.com/reproducible-reporting/dmp-template/blob/main/AUTHORS.md>
-# SPDX-FileCopyrightText: {{ cookiecutter.year }} {{ cookiecutter.full_name }} <{{ cookiecutter.work_email }}>
+# SPDX-FileCopyrightText: 2026 Your full name <first.last@institution.edu>
 # SPDX-License-Identifier: CC-BY-NC-SA-4.0
-
-## 1. Preamble
-
-# The GitHub repository "owner" and "repository" of this DMP.
-github_owner: reproducible-reporting
-github_repository: {{ cookiecutter.slug }}
 
 ## 2. Project information
 
 project_type: TODO
-project_slug: {{ cookiecutter.short_name }}
-project_title: {{ cookiecutter.long_name }}
+project_slug: Prj-Shrt
+project_title: The full name of the project, e.g. as mentioned in the grant application
 
 # Official project start date in YYYY-MM-DD format, between single quotes.
 project_start: 'YYYY-MM-0D'

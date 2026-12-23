@@ -2,12 +2,6 @@
 # SPDX-FileCopyrightText: 2026 Robbe Bohy <Robbe.Bohy@UGent.be>
 # SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
-## 1. Preamble
-
-# The GitHub repository "owner" and "repository" of this DMP.
-github_owner: reproducible-reporting
-github_repository: dmp-lubricants-rb
-
 ## 2. Project information
 
 project_type: BOF project
